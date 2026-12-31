@@ -1,6 +1,9 @@
-import { useAnimation, useInView } from "framer-motion";
 import { VerticalTimelineElement } from "react-vertical-timeline-component";
-import { useEffect, useRef } from "react";
+import {
+  arrowStyle,
+  contentStyle,
+  timelineTheme,
+} from "../Utils/timeline-styles";
 
 interface SchoolProps {
   id: number;
@@ -14,77 +17,48 @@ interface SchoolProps {
   highlights: string[];
 }
 
-const Icon = ({ logo, institution }: { logo: string; institution: string }) => {
-  return (
-    <img
-      src={logo}
-      alt={institution}
-      loading="lazy"
-      className="h-10 w-10 object-cover rounded-full border-2 border-sky-500"
-    />
-  );
-};
-
 const School = ({ data }: { data: SchoolProps }) => {
-  const controls = useAnimation();
-  const ref = useRef(null);
-  const inView = useInView(ref);
-
-  const theme = localStorage.getItem("theme") as "light" | "dark";
-
-  useEffect(() => {
-    if (inView) {
-      controls.start("visible");
-    }
-  }, [controls, inView]);
-
   return (
     <VerticalTimelineElement
+      className={`school ${timelineTheme}`}
       date={`${data.dateStarted} - ${data.dateEnded}`}
-      dateClassName="dark:text-gray-100"
-      icon={<Icon logo={data.logo} institution={data.institution} />}
+      dateClassName="text-neutral-500 dark:text-neutral-400"
+      icon={
+        <img
+          src={data.logo}
+          alt={data.institution}
+          loading="lazy"
+          className="h-full w-full rounded-full object-cover"
+        />
+      }
       iconStyle={{
         backgroundColor: "#fff",
-        boxShadow: "0 0 10px rgba(0, 0, 0, 0.1)",
-        display: "grid",
-        placeItems: "center",
+        boxShadow: "0 0 0 1px #d4d4d4",
+        overflow: "hidden",
       }}
-      contentStyle={{
-        background: theme === "light" ? "#fff" : "rgb(64,64,64)",
-        color: "#333",
-        borderRadius: "10px",
-        boxShadow: "0 4px 15px rgba(0, 0, 0, 0.1)",
-        padding: "20px",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid #f9f9f9" }}
-      className="school"
+      contentStyle={contentStyle}
+      contentArrowStyle={arrowStyle}
     >
-      <div
-        ref={ref}
-        className="transition-all duration-500 ease-in-out transform hover:scale-105"
-      >
-        <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-          {data.institution}
-        </h2>
-        <h6 className="text-sm font-medium text-gray-500 dark:text-gray-100 mt-1">
-          {data.location}
-        </h6>
-        <div className="flex items-center justify-between flex-wrap text-sm py-4 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-100">
-            {data.course}
-          </h3>
-          <h4 className="text-base font-medium text-gray-600 dark:text-gray-100">
-            {data.degree}
-          </h4>
-        </div>
-        <ul className="list-disc list-inside space-y-2 mt-4 text-gray-600 dark:text-gray-100 text-sm">
-          {data.highlights.map((highlight, index) => (
-            <li key={index} className="leading-relaxed">
-              {highlight}
-            </li>
-          ))}
-        </ul>
+      <h3 className="text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+        {data.institution}
+      </h3>
+      {/* !m-0 undoes the timeline library's paragraph spacing */}
+      <p className="!m-0 !pt-1 !text-sm text-neutral-500 dark:text-neutral-400">
+        {data.location}
+      </p>
+      <div className="mt-4 border-t border-neutral-200 pt-4 dark:border-neutral-700">
+        <h4 className="text-base font-semibold text-neutral-800 dark:text-neutral-100">
+          {data.course}
+        </h4>
+        <p className="!m-0 !text-sm text-sky-600 dark:text-sky-400">
+          {data.degree}
+        </p>
       </div>
+      <ul className="mt-4 list-outside list-disc space-y-2 pl-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+        {data.highlights.map((highlight) => (
+          <li key={highlight}>{highlight}</li>
+        ))}
+      </ul>
     </VerticalTimelineElement>
   );
 };

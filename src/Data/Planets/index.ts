@@ -1,87 +1,161 @@
-export const sun = {
-  name: "Sun",
-  size: 6,
-  map: "./planets/sunmap.avif",
-  position: [0, 0, 0],
-  orbitRadius: 0,
+export type PlanetData = {
+  name: string;
+  size: number;
+  map: string;
+  bump?: string | null;
+  orbitRadius: number;
+  speedFactor: number;
+  tilt: number; // axial tilt in radians
+  spin: number; // rotation speed
+  atmosphere?: string;
+  ring?: { map: string; inner: number; outer: number; tint: string };
+  moon?: boolean;
+  info: { distance: string; year: string; fact: string };
 };
 
-export const planets = [
+export const sun = {
+  name: "Sun",
+  size: 2.2,
+  map: "./planets/sunmap.avif",
+};
+
+export const planets: PlanetData[] = [
   {
     name: "Mercury",
-    size: 0.0766,
+    size: 0.14,
     map: "./planets/mercury/mercurymap.avif",
     bump: "./planets/mercury/mercurybump.jpg",
-    position: [0.1, 0, 0],
-    orbitRadius: 3.34,
+    orbitRadius: 3.4,
     speedFactor: 0.9,
+    tilt: 0.01,
+    spin: 0.08,
+    info: {
+      distance: "0.39 AU",
+      year: "88 days",
+      fact: "The smallest planet, covered in impact craters.",
+    },
   },
   {
     name: "Venus",
-    size: 0.1898,
+    size: 0.24,
     map: "./planets/venus/venusmap.avif",
     bump: "./planets/venus/venusbump.avif",
-    position: [0.2, 0, 0.1],
-    orbitRadius: 3.5,
-    speedFactor: 0.75,
+    orbitRadius: 4.4,
+    speedFactor: 0.65,
+    tilt: 0.05,
+    spin: -0.04,
+    atmosphere: "#ffcf7a",
+    info: {
+      distance: "0.72 AU",
+      year: "225 days",
+      fact: "The hottest planet, wrapped in thick clouds.",
+    },
   },
   {
     name: "Earth",
-    size: 0.2,
+    size: 0.27,
     map: "./planets/earth/earthmap.avif",
     bump: "./planets/earth/earthbump.jpg",
-    position: [0.4, 0, 0],
-    orbitRadius: 4.1,
-    speedFactor: 0.6,
+    orbitRadius: 5.5,
+    speedFactor: 0.5,
+    tilt: 0.41,
+    spin: 0.35,
+    atmosphere: "#4db2ff",
+    moon: true,
+    info: {
+      distance: "1 AU",
+      year: "365 days",
+      fact: "The only world known to host life.",
+    },
   },
   {
     name: "Mars",
-    size: 0.1898,
-    map: "./planets/mars/marsmap.avif",
-    bump: "./planets/mars/marsbump.avif",
-    position: [0.56, 0, 0.3],
-    orbitRadius: 4.5,
-    speedFactor: 0.53,
+    size: 0.2,
+    map: "/planets/mars/marsmap.avif",
+    bump: "/planets/mars/marsbump.avif",
+    orbitRadius: 6.6,
+    speedFactor: 0.4,
+    tilt: 0.44,
+    spin: 0.33,
+    atmosphere: "#ff7a4d",
+    info: {
+      distance: "1.52 AU",
+      year: "687 days",
+      fact: "Home to Olympus Mons, a giant volcano.",
+    },
   },
   {
     name: "Jupiter",
-    size: 1.242,
-    map: "./planets/jupitermap.avif",
-    bump: null,
-    position: [0.8, 0, -0.3],
-    orbitRadius: 6.5,
-    speedFactor: 0.084,
+    size: 1.1,
+    map: "/planets/jupitermap.avif",
+    orbitRadius: 10,
+    speedFactor: 0.17,
+    tilt: 0.05,
+    spin: 0.6,
+    atmosphere: "#d9b38c",
+    info: {
+      distance: "5.2 AU",
+      year: "11.9 years",
+      fact: "The largest planet. Its Great Red Spot is a huge storm.",
+    },
   },
   {
     name: "Saturn",
-    size: 0.89,
-    map: "./planets/saturnmap.jpg",
-    bump: null,
-    ring: "./planets/saturnringcolor.jpg",
-    position: [-1, 0, 0],
-    ringed: true,
-    orbitRadius: 9,
-    speedFactor: 0.034,
+    size: 0.9,
+    map: "/planets/saturnmap.jpg",
+    orbitRadius: 14,
+    speedFactor: 0.11,
+    tilt: 0.47,
+    spin: 0.55,
+    atmosphere: "#f2dca0",
+    ring: {
+      map: "/planets/saturnringcolor.jpg",
+      inner: 1.25,
+      outer: 2.3,
+      tint: "#e8d3a2",
+    },
+    info: {
+      distance: "9.5 AU",
+      year: "29 years",
+      fact: "Its rings are mostly chunks of water ice.",
+    },
   },
   {
     name: "Uranus",
-    size: 0.602,
+    size: 0.6,
     map: "./planets/uranusmap.jpg",
-    bump: null,
-    ring: "./planets/uranusringcolor.jpg",
-    position: [1.34, 0, 0.6],
-    ringed: true,
-    orbitRadius: 11,
-    speedFactor: 0.012,
+    orbitRadius: 17.5,
+    speedFactor: 0.07,
+    tilt: 1.71,
+    spin: -0.4,
+    atmosphere: "#8ff0ff",
+    // Real Uranian rings are very faint; these are brightened so they read.
+    ring: {
+      map: "/planets/uranusringcolor.jpg",
+      inner: 1.45,
+      outer: 2.0,
+      tint: "#a9e6f0",
+    },
+    info: {
+      distance: "19 AU",
+      year: "84 years",
+      fact: "It is tipped over and orbits on its side.",
+    },
   },
   {
     name: "Neptune",
-    size: 0.576,
-    map: "./planets/neptunemap.jpg",
-    bump: null,
-    position: [2, 0, 1.3],
-    orbitRadius: 14,
-    speedFactor: 0.006,
+    size: 0.58,
+    map: "/planets/neptunemap.jpg",
+    orbitRadius: 20.5,
+    speedFactor: 0.05,
+    tilt: 0.49,
+    spin: 0.4,
+    atmosphere: "#5b7cff",
+    info: {
+      distance: "30 AU",
+      year: "165 years",
+      fact: "It has some of the fastest winds in the solar system.",
+    },
   },
 ];
 

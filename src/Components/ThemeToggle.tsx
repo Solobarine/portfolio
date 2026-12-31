@@ -1,71 +1,76 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+
+type Theme = "light" | "dark";
+
+// The theme lives outside the component, so every toggle on the page
+// (desktop nav and mobile menu) always shows the same value.
+const listeners = new Set<() => void>();
+
+const readInitialTheme = (): Theme => {
+  if (typeof window === "undefined") return "light";
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // storage can be blocked; fall back to the system setting
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
+
+const applyTheme = (next: Theme) => {
+  if (typeof document === "undefined") return;
+  document.documentElement.classList.toggle("dark", next === "dark");
+  document.documentElement.style.colorScheme = next;
+};
+
+let theme = readInitialTheme();
+applyTheme(theme);
+
+const setTheme = (next: Theme) => {
+  theme = next;
+  applyTheme(next);
+  try {
+    // saved only when the visitor chooses, so new visitors follow their system
+    localStorage.setItem("theme", next);
+  } catch {
+    // not saved, but the page still switches
+  }
+  listeners.forEach((notify) => notify());
+};
+
+const subscribe = (notify: () => void) => {
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+  };
+};
 
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    if (typeof window !== "undefined") {
-      return (
-        (localStorage.getItem("theme") as "light" | "dark") ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light")
-      );
-    }
-    return "light";
-  });
-
-  useEffect(() => {
-    const root = window.document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
+  const current = useSyncExternalStore(
+    subscribe,
+    () => theme,
+    (): Theme => "light",
+  );
+  const next: Theme = current === "dark" ? "light" : "dark";
+  const Icon = current === "dark" ? Moon : Sun;
 
   return (
-    <motion.button
-      onClick={toggleTheme}
-      className="relative p-2 rounded-xl bg-stone-700/20 hover:bg-stone-600/20 transition-colors duration-300"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
+      className="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-500/30 text-neutral-500 transition-colors hover:border-sky-500/60 hover:text-sky-500"
     >
-      <motion.div
-        className="relative w-6 h-6"
-        animate={{ rotate: theme == "dark" ? 180 : 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <AnimatePresence mode="wait">
-          {theme == "dark" ? (
-            <motion.div
-              key="moon"
-              initial={{ opacity: 0, rotate: -180 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, rotate: 180 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Moon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="sun"
-              initial={{ opacity: 0, rotate: 180 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, rotate: -180 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Sun className="w-6 h-6 text-yellow-600" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </motion.button>
+      <Icon
+        className="h-[18px] w-[18px]"
+        strokeWidth={1.75}
+        aria-hidden="true"
+      />
+    </button>
   );
 };
 

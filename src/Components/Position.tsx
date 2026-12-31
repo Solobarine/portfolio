@@ -1,6 +1,9 @@
-import { useAnimation, useInView } from "framer-motion";
-import { useEffect, useRef } from "react";
 import { VerticalTimelineElement } from "react-vertical-timeline-component";
+import {
+  arrowStyle,
+  contentStyle,
+  timelineTheme,
+} from "../Utils/timeline-styles";
 
 interface ExperienceProps {
   id: number;
@@ -15,68 +18,50 @@ interface ExperienceProps {
   highlights: string[];
 }
 
-const Icon = ({ logo, company }: { logo: string; company: string }) => {
-  return (
-    <img src={logo} alt={company} className="object-cover" loading="lazy" />
-  );
-};
-
 const Position = ({ data }: { data: ExperienceProps }) => {
-  const controls = useAnimation();
-  const ref = useRef(null);
-  const inView = useInView(ref);
-
-  useEffect(() => {
-    if (inView) {
-      controls.start("visible");
-    }
-  }, [controls, inView]);
-
   return (
     <VerticalTimelineElement
+      className={timelineTheme}
       date={`${data.dateStarted} - ${data.dateEnded}`}
-      dateClassName="dark:text-gray-100"
-      icon={<Icon logo={data.logo} company={data.company} />}
+      dateClassName="text-neutral-500 dark:text-neutral-400"
+      icon={
+        <img
+          src={data.logo}
+          alt={data.company}
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+      }
       iconStyle={{
         overflow: "hidden",
-        backgroundColor: data.color ? data.color : "#0ea5e9",
-        display: "grid",
-        placeItems: "center",
+        backgroundColor: data.color ?? "#404040",
+        boxShadow: "0 0 0 1px #d4d4d4",
       }}
-      contentStyle={{
-        color: "#333",
-        borderRadius: "10px",
-        boxShadow: "0 3px 10px rgba(0, 0, 0, 0.1)",
-        padding: "20px",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid #ffffff" }}
+      contentStyle={contentStyle}
+      contentArrowStyle={arrowStyle}
     >
-      <div
-        ref={ref}
-        className="transition-all duration-500 ease-in-out transform hover:scale-105 dark:text-gray-100"
-      >
+      <h3 className="text-xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+        {data.jobTitle}
+      </h3>
+      {/* !m-0 undoes the timeline library's paragraph spacing */}
+      <p className="!m-0 !pt-1 !text-sm text-neutral-500 dark:text-neutral-400">
         <a
           href={data.website}
           target="_blank"
-          className="text-2xl font-bold hover:underline hover:text-sky-500 transition-colors duration-500"
+          rel="noopener noreferrer"
+          className="font-semibold text-sky-600 hover:underline dark:text-sky-400"
         >
           {data.company}
-        </a>
-        <h4 className="text-sm pt-1 font-semibold text-gray-500 dark:text-gray-100">
-          {data.location}
-        </h4>
-        <h5 className="text-xl font-bold text-gray-700 dark:text-gray-100 mt-2">
-          {data.jobTitle}
-        </h5>
-        <ul className="list-disc list-inside space-y-2 text-sm mt-4 text-gray-600 dark:text-gray-100">
-          {data.highlights.map((highlight, index) => (
-            <li key={index} className="leading-relaxed">
-              {highlight}
-            </li>
-          ))}
-        </ul>
-      </div>
+        </a>{" "}
+        · {data.location}
+      </p>
+      <ul className="mt-4 list-outside list-disc space-y-2 border-t border-neutral-200 pl-4 pt-4 text-sm leading-relaxed text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">
+        {data.highlights.map((highlight) => (
+          <li key={highlight}>{highlight}</li>
+        ))}
+      </ul>
     </VerticalTimelineElement>
   );
 };
+
 export default Position;

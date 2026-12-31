@@ -1,68 +1,75 @@
-import { useEffect, useState } from "react";
+import { Suspense, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Preload } from "@react-three/drei";
-import { planets } from "../../Data/Planets";
+import * as THREE from "three";
+import { planets } from "../../Data/Planets/index";
 import Stars from "./Stars";
+import Nebula from "./Nebula";
 import Planet from "./Planet";
 import Sun from "./Sun";
-import { Vector3 } from "three";
+import AsteroidBelt from "./AsteroidBelt";
+import ShootingStar from "./ShootingStar";
+import CameraRig from "./CameraRig";
 
-const Space = () => {
-  const pos = new Vector3(0, 0, 5);
-  const [cameraPosition, setCameraPosition] = useState<Vector3>(pos);
-  const [fov, setFov] = useState(75);
+type Props = {
+  explore?: boolean;
+  selected?: string | null;
+  paused?: boolean;
+  onSelect?: (name: string | null) => void;
+};
 
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      if (width <= 768) {
-        pos.setZ(7);
-        setCameraPosition(pos);
-        setFov(90);
-      } else {
-        setCameraPosition(pos);
-        setFov(75);
-      }
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [innerWidth]);
+const Space = ({
+  explore = false,
+  selected = null,
+  paused = false,
+  onSelect = () => {},
+}: Props) => {
+  const bodies = useRef<Record<string, THREE.Object3D>>({});
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div
+      className="relative isolate z-0 w-full h-screen overflow-hidden bg-black"
+      style={explore ? { height: "100dvh" } : undefined}
+    >
       <div className="absolute inset-0">
         <Canvas
-          className="w-full h-full"
-          style={{ background: "#001f" }}
-          camera={{
-            position: cameraPosition,
-            fov: fov,
-            near: 0.1,
-            far: 1000,
-          }}
+          dpr={[1, 2]}
+          // outside explore mode the page scrolls normally over the canvas
+          style={{ pointerEvents: explore ? "auto" : "none" }}
+          camera={{ position: [0, 12, 25], fov: 55, near: 0.1, far: 1000 }}
         >
+          <Nebula />
           <Stars />
-          <pointLight position={[0, 0, 0]} intensity={10} />
-          <Sun />
-          {planets.map(
-            (
-              { size, map, orbitRadius, position, speedFactor, name },
-              index,
-            ) => (
+          <ShootingStar delay={1} />
+          <ShootingStar delay={5} />
+          <ambientLight intensity={0.25} />
+          {/* decay 0 keeps the outer planets lit */}
+          <pointLight
+            position={[0, 0, 0]}
+            intensity={3}
+            decay={0}
+            color="#fff2dd"
+          />
+
+          <Suspense fallback={null}>
+            <Sun />
+            {planets.map((planet, i) => (
               <Planet
-                key={index}
-                size={size}
-                map={map}
-                orbitRadius={orbitRadius}
-                position={position as [x: number, y: number, z: number]}
-                speedFactor={speedFactor}
-                handleClick={() => console.log(name)}
+                key={planet.name}
+                {...planet}
+                startAngle={i * 2.4 + 0.6}
+                interactive={explore}
+                selected={selected === planet.name}
+                paused={paused}
+                bodies={bodies}
+                onSelect={onSelect}
               />
-            ),
-          )}
-          <Preload all />
+            ))}
+            <Preload all />
+          </Suspense>
+
+          <AsteroidBelt paused={paused} />
+          <CameraRig explore={explore} selected={selected} bodies={bodies} />
         </Canvas>
       </div>
     </div>
