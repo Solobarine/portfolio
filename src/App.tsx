@@ -10,7 +10,7 @@ import ProjectPage from "./Pages/Project";
 
 function App() {
   return (
-    <div className="app grid min-h-screen relative max-w-screen overflow-x-hidden font-itim text-neutral-700 dark:text-neutral-200 dark:bg-neutral-700">
+    <div className="app grid min-h-screen relative max-w-screen overflow-x-hidden font-itim text-neutral-700 dark:text-neutral-200 dark:bg-neutral-900">
       <NavBar />
       <ScrollToHash />
       <main className="min-h-screen">

@@ -1,52 +1,44 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import caseStudies from "../Data/caseStudies";
 
 const CaseStudies = () => {
   return (
-    <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8 pt-14 bg-neutral-100 dark:bg-inherit">
-      <div className="px-4 py-6 sm:px-0">
-        <h2 className="mt-5 mb-20 text-3xl sm:text-5xl font-semibold text-center">
+    <div className="mx-auto max-w-6xl px-6 pb-24 pt-28">
+      <header className="mb-14 border-b border-neutral-200 pb-8 dark:border-neutral-800">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-sky-500">
+          Selected work
+        </p>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Case Studies
-        </h2>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((study) => (
-            <Link
-              key={study.id}
-              to={`/case-studies/${study.id}`}
-              className="bg-white dark:bg-neutral-800 rounded-lg overflow-hidden"
-            >
-              <div className="overflow-hidden shadow transition-all duration-300 hover:shadow-lg">
-                <div className="relative h-60 w-full bg-neutral-200 dark:bg-neutral-600 overflow-hidden">
-                  <img
-                    src={study.imageURI}
-                    alt="Case Study Image"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="mt-3 text-xl font-semibold">{study.title}</h3>
-                  <p className="mt-2 text-sm">{study.summary}</p>
-                  <div className="mt-4 flex items-center">
-                    <span className="text-sm font-medium">Read case study</span>
-                    <svg
-                      className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M14 5l7 7m0 0l-7 7m7-7H3"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        </h1>
+      </header>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {caseStudies.map((study) => (
+          <Link
+            key={study.id}
+            to={`/case-studies/${study.id}`}
+            className="group flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition-colors hover:border-sky-500/60 dark:border-neutral-700 dark:bg-neutral-800"
+          >
+            <img
+              src={study.imageURI}
+              alt={study.title}
+              className="h-52 w-full bg-neutral-200 object-cover dark:bg-neutral-700"
+              loading="lazy"
+            />
+            <div className="flex flex-1 flex-col p-6">
+              <h2 className="text-lg font-semibold">{study.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-300">
+                {study.summary}
+              </p>
+              <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-sky-600 dark:text-sky-400">
+                Read case study
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );

@@ -2,7 +2,61 @@ import { ProjectInterface } from "../../types/project";
 
 const fullstack: ProjectInterface[] = [
   {
-    id: 0,
+    id: 1,
+    name: "Project Helix",
+    description: "A Low-Latency Live Streaming & Creator Monetization Platform",
+    features: [
+      "Real-Time Live Video Streaming & Playback",
+      "High-Throughput Live Chat & Event Ingestion",
+      "Virtual Token Wallet & Channel Subscriptions",
+      "Real-Time Viewer Tipping & Creator Payouts",
+      "Distributed Event-Driven Architecture",
+    ],
+    images: [
+      "https://i.postimg.cc/44Y10fS8/project-helix-1.png",
+      "https://i.postimg.cc/F1tzWgBV/project-helix-2.png",
+      "https://i.postimg.cc/PfCM7XR2/project-helix-3.png",
+    ],
+    languages: [
+      {
+        name: "Elixir",
+        icon: "devicon-elixir-plain colored",
+      },
+      {
+        name: "TypeScript",
+        icon: "devicon-typescript-plain colored",
+      },
+    ],
+    frameworksAndTools: [
+      {
+        name: "React",
+        icon: "devicon-react-original colored",
+      },
+      {
+        name: "Phoenix",
+        icon: "devicon-phoenix-plain-wordmark colored",
+      },
+      { name: "Tanstack", icon: "devicons-tanstack" },
+      {
+        name: "PostgreSQL",
+        icon: "devicon-postgresql-plain colored",
+      },
+      {
+        name: "ScyllaDB",
+        icon: "devicon-scylladb-plain colored",
+      },
+      {
+        name: "Apache Kafka",
+        icon: "devicon-apachekafka-original colored",
+      },
+    ],
+    links: [],
+    in_progress: true,
+    redacted: true,
+  },
+
+  {
+    id: 1,
     name: "Toucan",
     description: "A Realtime Posts and Messaging Platform",
     features: [
@@ -63,7 +117,7 @@ const fullstack: ProjectInterface[] = [
     redacted: false,
   },
   {
-    id: 1,
+    id: 2,
     name: "Property Listing",
     description: "An Property Listing App connecting Renters and Agents",
     features: [""],
@@ -97,7 +151,7 @@ const fullstack: ProjectInterface[] = [
     redacted: true,
   },
   {
-    id: 2,
+    id: 3,
     name: "RechargePadi",
     description:
       "A Bills Payment Platform for Airtime, Data, Cable and Electricity",
@@ -150,7 +204,7 @@ const fullstack: ProjectInterface[] = [
     redacted: true,
   },
   {
-    id: 3,
+    id: 4,
     name: "Arts E-Commerce Store",
     description: "An Online Arts Store",
     features: [],
@@ -192,7 +246,7 @@ const fullstack: ProjectInterface[] = [
     redacted: true,
   },
   {
-    id: 4,
+    id: 5,
     name: "RoadMaster",
     description: "An Inventory Management Application for Car Dealerships",
     features: [
@@ -249,7 +303,7 @@ const fullstack: ProjectInterface[] = [
     redacted: false,
   },
   {
-    id: 5,
+    id: 6,
     name: "Bite Express",
     description: "A Food Ordering Site connecting Food Lovers with Restaurants",
     features: [
@@ -316,7 +370,7 @@ const fullstack: ProjectInterface[] = [
     redacted: false,
   },
   {
-    id: 6,
+    id: 7,
     name: "Flymate",
     description: "A Travel Landing Page with 3D elements.",
     features: ["3D scenes", "3D models", "Animatioons"],
@@ -363,7 +417,7 @@ const fullstack: ProjectInterface[] = [
     redacted: false,
   },
   {
-    id: 7,
+    id: 8,
     name: "Truckstop",
     description: "An ELD Logger for Truckers with map route and directions",
     features: ["Maps"],
@@ -410,6 +464,6 @@ const fullstack: ProjectInterface[] = [
     in_progress: false,
     redacted: false,
   },
-  ];
+];
 
 export default fullstack;
